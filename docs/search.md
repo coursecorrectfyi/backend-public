@@ -145,7 +145,7 @@ order to tune them in.
   holds whatever the tie order.
 
 **Checked once through the production driver.** The tests run on PGlite, whose driver differs from production's
-(postgres.js). Before handover, the search was run once through postgres.js against a real Postgres 16 with
+(postgres.js). Before release, the search was run once through postgres.js against a real Postgres 16 with
 `pg_trgm` and `fuzzystrmatch`, but without pgvector (the vector column stubbed out):
 - the vocabulary refresh and typo correction;
 - both keyword tiers, and the keyword-only mode;
