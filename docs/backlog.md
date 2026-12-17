@@ -8,7 +8,7 @@ it's been looked into, which direction to take. Move an item into a plan of its 
 
 ### Search quality
 
-*Raised while reviewing search in the abuse-hardening work.* The search was rebuilt: keyword and semantic candidates
+*Raised while reviewing search.* The search was rebuilt: keyword and semantic candidates
 merged by rank fusion, typo correction, a weighted rating, the ranking mode in the cursor, bounded cost per query
 ([search.md](search.md); the problems it started from and the decisions: [search-decisions.md](search-decisions.md)).
 
@@ -30,8 +30,6 @@ What's left needs production data:
   count (e.g. a `level_word` / `free_word` flag in the log line) would tell.
 
 ### Product analytics, privacy-first
-
-*Requested during the abuse-hardening work.*
 
 Decisions about features and search need data: how often searches return nothing, which filters and sorts are used,
 how deep people page, chat outcomes, and saves and **outbound clicks** per course. Outbound clicks show whether a
@@ -98,7 +96,7 @@ recommendation was followed, and nothing tracks them today: course links point s
      `TEST_DATABASE_URL`.
 
   This would also cover what PGlite can't: the production database driver, pooled connections and row locks under
-  concurrency (the abuse-hardening plan's R5 builds on it).
+  concurrency.
 - **Apply migrations as part of the deploy.** Today they're a manual step before the release
   ([deployment-gcp.md, "Migrations"](deployment-gcp.md#migrations)), which is easy to forget. The common pattern: a
   `migrate` Cloud Run job built from the same image, which Cloud Build runs with `--wait` before deploying the API.

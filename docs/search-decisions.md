@@ -1,8 +1,8 @@
 # Search: decision record
 
 Why search is built the way [search.md](search.md) describes: the problems it started from, what was found, the
-options considered for each decision, and what was chosen. Written while building it in a sandbox, without production
-data; the decisions that depend on data are marked, with what would change them.
+options considered for each decision, and what was chosen. Written while building it against a test catalogue,
+before production data was used; the decisions that depend on data are marked, with what would change them.
 
 ## Where it started
 
@@ -36,7 +36,7 @@ Taken before this work on a copy of the production catalogue (~74k resources, 76
 | HNSW with default `ef_search` asked for 50 rows | returned 40 |
 | `vector` → `halfvec` | index 288 → 144 MB, table 833 → 538 MB, no TOAST, cold search ~2× faster on the VM, top-6 results identical (60/60) |
 
-## Findings from the sandbox
+## Findings while building it
 
 Checked with PGlite (Postgres 17.5, pgvector 0.8.0) and, for the driver, a real Postgres 16:
 - **`vector` → `halfvec` is an implicit cast**, so the previous release's `::vector` queries work on a `halfvec`
@@ -116,7 +116,7 @@ measurements ([search.md, "When a measurement calls for a code change"](search.m
 - **Options:** `ts_rank_cd` alone; IDF weights from a word-statistics table; or coverage (how many query terms match)
   first.
 - **Chosen:** coverage, then `ts_rank_cd`.
-- **Why:** fixes the decoy found in the sandbox ("best course for beginners") without another maintained table. Together with generic words it's
+- **Why:** fixes the decoy found in testing ("best course for beginners") without another maintained table. Together with generic words it's
   enough for the golden set.
 
 ### D7. The semantic distance floor

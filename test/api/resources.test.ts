@@ -416,7 +416,7 @@ describe('GET /api/v1/resources/search: cursor validation', () => {
   })
 
   it.each([
-    // The probes from the abuse report (P5): these used to reach Postgres and return 500
+    // Malformed cursors: these used to reach Postgres and return 500
     ['a non-UUID id', 'relevance', v2('relevance', [0.5, null], { id: 'x' })],
     ['a missing score', 'relevance', v2('relevance', [])],
     ['an invalid created_at', 'newest', v2('newest', ['yesterday'])],
