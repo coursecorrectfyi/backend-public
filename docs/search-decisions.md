@@ -7,12 +7,14 @@ data; the decisions that depend on data are marked, with what would change them.
 ## Where it started
 
 The previous search, as the backlog described it:
-- **Matching by keywords only, every word.** The embedding only re-ranked keyword matches.
+- **Matching by keywords only, every word** (`plainto_tsquery`: every word except stop words must match, including
+  "best" and "course"). The embedding only re-ranked keyword matches.
 - **Ranking:** 0.6 × `ts_rank` + 0.4 × cosine similarity. Two scales with untuned weights.
 - **Problems this caused:**
-  - "best python course for data analysis beginners", "learn to build websites" and "how to make a website" found
-    nothing;
-  - no typo tolerance;
+  - the longer and more natural the query, the fewer resources could match. On the 30-resource test catalogue,
+    "best python course for data analysis beginners", "learn to build websites" and "how to make a website" found
+    nothing. On the full catalogue they found results, but only resources containing every word;
+  - no typo tolerance: a misspelt word only matched resources with the same misspelling;
   - `sort=rating` put a 5.0 from one rating above a 4.8 from 20,000;
   - resources without an embedding sank;
   - pages could skip or repeat results when the embedding failed between pages;
